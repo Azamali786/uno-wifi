@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Electron-builder output
+dist/
+release/
+build-win.log
+
+# Build files (except custom installer scripts)
+build/*
+!build/installer.nsh
+
+# Large archives and temporary files
+*.zip
+*.tar.gz
+*.tgz
+.DS_Store
+
+# Android project overrides in this dashboard root context
+android_project/.gradle/
+android_project/build/
+android_project/app/build/
+android_project/local.properties
+android_project/.idea/workspace.xml
+android_project/.idea/caches/
+android_project/.idea/libraries/

@@ -1,0 +1,41 @@
+{
+  "name": "builder_dashboard",
+  "version": "1.0.0",
+  "description": "App Factory Dashboard",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron . --no-sandbox",
+    "build": "electron-builder --linux",
+    "build-win": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.mosqueconnect.builder",
+    "productName": "AppBuilderDashboard",
+    "asar": false,
+    "extraResources": [
+      {
+        "from": "scripts",
+        "to": "scripts",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "linux": {
+      "target": "AppImage",
+      "category": "Development"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "include": "build/installer.nsh"
+    }
+  },
+  "devDependencies": {
+    "electron": "^41.3.0",
+    "electron-builder": "^25.1.8"
+  }
+}

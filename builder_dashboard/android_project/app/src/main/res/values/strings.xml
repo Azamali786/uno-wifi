@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Uno_mind_wifi</string>
+    <string name="company_name">Arkstark innovations</string>
+    <string name="panel_title">Device Control Panel</string>
+    <string name="device_status_on">%1$s : ON</string>
+    <string name="device_status_off">%1$s : OFF</string>
+</resources>

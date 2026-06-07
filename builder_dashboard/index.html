@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Builder Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="logo">
+        <div class="logo-icon"></div>
+        <h1>App Builder Studio</h1>
+      </div>
+      <p class="subtitle">Custom hardware configuration & branding.</p>
+    </header>
+
+    <main>
+      <div class="main-grid">
+        <div class="config-section">
+          <!-- System Connectivity Section -->
+          <div class="config-panel glass-panel mb-20">
+            <h2>System Connectivity</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="wifiSsid">System Wi-Fi SSID</label>
+                <input type="text" id="wifiSsid" value="UrbanArchTech_Net" placeholder="e.g. UrbanArchTech_Net">
+              </div>
+              <div class="form-group">
+                <label for="wifiPass">Wi-Fi Password</label>
+                <input type="password" id="wifiPass" value="12345678" placeholder="Enter password">
+              </div>
+            </div>
+            <div class="form-group mt-10">
+              <label for="espIp">Master ESP32 IP Address</label>
+              <input type="text" id="espIp" value="192.168.4.1" placeholder="e.g. 192.168.4.1">
+            </div>
+            <p class="field-hint">The Android app will use these to communicate with your hardware.</p>
+          </div>
+
+          <!-- Branding Section -->
+          <div class="config-panel glass-panel">
+            <h2>Branding & Layout</h2>
+            
+            <div class="form-group">
+              <label for="companyName">Company Name (Top Display)</label>
+              <input type="text" id="companyName" value="Arkstark innovations" placeholder="Enter company name">
+            </div>
+
+            <div class="form-group">
+              <label for="appName">Application Name (Device Display)</label>
+              <input type="text" id="appName" value="Arkstark innovations" placeholder="Enter app name">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="logoPath">App Logo (PNG)</label>
+                <input type="file" id="logoPath" accept="image/png">
+              </div>
+              <div class="form-group">
+                <label for="bgPath">Background Image</label>
+                <input type="file" id="bgPath" accept="image/*">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="orientation">Control Orientation</label>
+              <select id="orientation">
+                <option value="left">Left</option>
+                <option value="right">Right</option>
+                <option value="top">Top</option>
+                <option value="bottom">Bottom</option>
+              </select>
+            </div>
+          </div>
+
+
+
+          <!-- Hardware Section -->
+          <div class="config-panel glass-panel mt-20">
+            <h2>Hardware Configuration</h2>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="numTowers">Number of Towers (Max 50)</label>
+                <input type="number" id="numTowers" value="1" min="0" max="50">
+              </div>
+              <div class="form-group">
+                <label for="directRelays">Direct Relays (Outside Tower)</label>
+                <input type="number" id="directRelays" value="8" min="0" max="100">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Master Key (Considered as Relay)</label>
+              <div class="toggle-wrapper">
+                <input type="checkbox" id="masterKey" checked>
+                <span>Enable Master Key</span>
+              </div>
+            </div>
+
+            <div id="towersContainer" class="towers-list">
+              <!-- Dynamically populated -->
+            </div>
+
+            <div class="stats-footer">
+              <span id="totalRoomsLabel">Total Rooms: 0 / 500</span>
+            </div>
+
+            <button id="buildBtn" class="btn-primary mt-20">
+              <span class="btn-text">Build APK</span>
+              <div class="spinner hidden"></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="console-section">
+          <div class="console-panel glass-panel h-full">
+            <div class="console-header">
+              <h3>Build Console</h3>
+              <span id="statusBadge" class="badge">Idle</span>
+            </div>
+            <div id="terminal" class="terminal-output">
+              Ready to configure...
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

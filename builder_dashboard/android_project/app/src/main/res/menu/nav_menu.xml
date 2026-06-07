@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText">
+
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/nav_launch" android:title="🚀 Launch Dashboard" />
+        <item android:id="@+id/nav_company" android:title="🏢 Change Company Name" />
+        <item android:id="@+id/nav_background" android:title="🖼️ Change Background" />
+        <item android:id="@+id/nav_hardware" android:title="⚙️ Hardware Config (Towers)" />
+        <item android:id="@+id/nav_i2c" android:title="🔌 Address Connection &amp; Address" />
+        <item android:id="@+id/nav_wifi" android:title="📶 Wi-Fi Settings" />
+    </group>
+</menu>
