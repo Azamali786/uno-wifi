@@ -194,7 +194,18 @@ ipcRenderer.on('build-status', (event, data) => {
 })
 
 ipcRenderer.on('build-log', (event, data) => {
-  const text = new TextDecoder().decode(data)
+  let text = ''
+  if (typeof data === 'string') {
+    text = data
+  } else if (data instanceof ArrayBuffer || ArrayBuffer.isView(data)) {
+    text = new TextDecoder().decode(data)
+  } else {
+    try {
+      text = new TextDecoder().decode(new Uint8Array(data))
+    } catch (e) {
+      text = String(data)
+    }
+  }
   appendLog(text)
 })
 
